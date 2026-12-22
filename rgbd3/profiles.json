@@ -1,0 +1,63 @@
+{
+  "defaults": {
+    "title": "RealBot01 通用质检",
+    "task": "generic",
+    "reference_arm": "右臂关节与六维力",
+    "streams": {
+      "胸部 RGB": {
+        "kind": "rgb",
+        "topic": "/chest_depth_cam/color/image_raw/compressed",
+        "age_ms": 150
+      },
+      "胸部深度": {
+        "kind": "depth",
+        "topic": "/chest_depth_cam/depth/image_raw/compressedDepth",
+        "age_ms": 120
+      },
+      "右腕 RGB": {
+        "kind": "hevc",
+        "topic": "/right_arm_wide_cam/color/image_raw/h265",
+        "age_ms": 80
+      },
+      "右臂关节与六维力": {
+        "kind": "arm",
+        "topic": "/mcap/slave_arm_right",
+        "side": "right"
+      },
+      "右臂七轴目标": {
+        "kind": "target",
+        "topic": "/robot_master/cmd",
+        "side": "right"
+      }
+    },
+    "training_hz": 10,
+    "camera_age_ms": 50,
+    "camera_gap_ms": 120,
+    "arm_gap_ms": 50,
+    "wrench_age_ms": 20,
+    "target_gap_ms": 120,
+    "min_depth_valid_fraction": 0.2,
+    "review_alignment_coverage": 0.95,
+    "freeze_s": 0.5,
+    "contact_n": 0.5,
+    "release_n": 0.25,
+    "peak_force_review_n": null,
+    "min_contact_s": 0.25,
+    "min_release_s": 0.3,
+    "pre_contact_s": 0.5,
+    "lift_distance_mm": 2,
+    "joint_target_motion_deg": 1
+  },
+  "profiles": {
+    "generic": {},
+    "press": {
+      "title": "RealBot01 腹部点按",
+      "task": "press",
+      "peak_force_review_n": 3
+    },
+    "scan": {
+      "title": "RealBot01 接触扫查",
+      "task": "scan"
+    }
+  }
+}

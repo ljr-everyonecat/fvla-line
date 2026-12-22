@@ -1,0 +1,1 @@
+episode_id,batch,reset_id,operator,probe,split,hover_start_s,hover_end_s,sweep_start_s,sweep_end_s,task,trajectory_check,force_check,qc_status,notes

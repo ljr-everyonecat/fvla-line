@@ -1,0 +1,30 @@
+{
+  "title": "直线扫查三路视觉",
+  "streams": {
+    "胸部 RGB": {
+      "kind": "rgb",
+      "topic": "/chest_depth_cam/color/image_raw/compressed",
+      "age_ms": 150
+    },
+    "胸部深度": {
+      "kind": "depth",
+      "topic": "/chest_depth_cam/depth/image_raw/compressedDepth",
+      "age_ms": 120
+    },
+    "右腕 RGB": {
+      "kind": "hevc",
+      "topic": "/right_arm_wide_cam/color/image_raw/h265",
+      "age_ms": 80
+    },
+    "右臂关节与六维力": {
+      "kind": "arm",
+      "topic": "/mcap/slave_arm_right",
+      "side": "right"
+    },
+    "右臂七轴目标": {
+      "kind": "target",
+      "topic": "/robot_master/cmd",
+      "side": "right"
+    }
+  }
+}

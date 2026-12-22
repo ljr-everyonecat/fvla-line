@@ -1,0 +1,4 @@
+mcap==1.6.0
+mcap-ros2-support==0.6.0
+zstandard==0.23.0
+lz4==4.4.3
