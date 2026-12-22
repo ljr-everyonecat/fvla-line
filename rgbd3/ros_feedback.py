@@ -29,6 +29,7 @@ class ArmFeedback:
     tcp_mm: tuple
     moment_nm: tuple
     quaternion_xyzw: tuple
+    wrench_ns: int
 
     @property
     def joint_mdeg(self):
@@ -86,7 +87,9 @@ class LiveObservation:
         quaternion = (orientation.x, orientation.y, orientation.z, orientation.w)
         values = (*state, *force, *moment, *xyz, *quaternion)
         if all(math.isfinite(value) for value in values):
-            sample = ArmFeedback(stamp, time.time_ns(), state, force, xyz, moment, quaternion)
+            sample = ArmFeedback(
+                stamp, time.time_ns(), state, force, xyz, moment, quaternion, stamp_ns(wrench.header)
+            )
             with self.updated:
                 if self.arm and stamp <= self.arm[-1].source_ns:
                     return
